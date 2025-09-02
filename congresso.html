@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contagem Regressiva - Congresso ADEVIP 2025</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: #1a0f0a;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .countdown-wrapper {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a0f0a 0%, #ff6b35 50%, #1a0f0a 100%);
+            overflow: hidden;
+            padding: 20px 0;
+        }
+
+        .floating-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 107, 53, 0.15);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .countdown-container {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            color: white;
+            padding: 20px;
+            max-width: 100%;
+        }
+
+        .event-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b35, #ff8e53);
+            color: #1a0f0a;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+            box-shadow: 0 5px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .event-title {
+            font-size: clamp(1.8rem, 6vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #ffffff, #ff8e53);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 142, 83, 0.5);
+            line-height: 1.2;
+        }
+
+        .event-subtitle {
+            font-size: clamp(0.9rem, 2.5vw, 1.5rem);
+            font-weight: 300;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .event-date {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            color: #ffffff;
+            margin-bottom: 30px;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .year-highlight {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b35, #ff8e53);
+            color: #1a0f0a;
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            margin: 0 3px;
+            animation: yearGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes yearGlow {
+            0%, 100% {
+                box-shadow: 0 0 10px rgba(255, 107, 53, 0.6);
+            }
+            50% {
+                box-shadow: 0 0 25px rgba(255, 142, 83, 0.9);
+            }
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 20px 15px;
+            min-width: 80px;
+            max-width: 100px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            flex: 1;
+            max-width: calc(25% - 10px);
+        }
+
+        .countdown-item::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+            opacity: 0;
+        }
+
+        .countdown-item:hover::before {
+            animation: shine 0.5s ease-in-out;
+        }
+
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%) translateY(-100%) rotate(45deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(100%) translateY(100%) rotate(45deg);
+                opacity: 0;
+            }
+        }
+
+        .countdown-item:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: #ffffff;
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+        }
+
+        .countdown-number {
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            font-weight: 800;
+            color: #ffffff;
+            display: block;
+            line-height: 1;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .countdown-label {
+            font-size: clamp(0.7rem, 2vw, 0.85rem);
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b35, #ff8e53);
+            color: #1a0f0a;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            margin-top: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(255, 107, 53, 0.7);
+            color: #1a0f0a;
+        }
+
+        .event-started {
+            display: none;
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            font-weight: 800;
+            color: #ffffff;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.9);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 30px rgba(255, 255, 255, 0.9);
+            }
+            to {
+                text-shadow: 0 0 40px rgba(255, 255, 255, 1), 0 0 60px rgba(255, 255, 255, 0.7);
+            }
+        }
+
+        .corner-decoration {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border: 2px solid rgba(255, 107, 53, 0.3);
+            z-index: 1;
+        }
+
+        .corner-decoration.top-left {
+            top: 10px;
+            left: 10px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .corner-decoration.top-right {
+            top: 10px;
+            right: 10px;
+            border-left: none;
+            border-bottom: none;
+        }
+
+        .corner-decoration.bottom-left {
+            bottom: 10px;
+            left: 10px;
+            border-right: none;
+            border-top: none;
+        }
+
+        .corner-decoration.bottom-right {
+            bottom: 10px;
+            right: 10px;
+            border-left: none;
+            border-top: none;
+        }
+
+        .floating-year {
+            position: absolute;
+            font-size: clamp(5rem, 15vw, 10rem);
+            font-weight: 900;
+            color: rgba(255, 107, 53, 0.05);
+            z-index: 0;
+            user-select: none;
+            animation: floatYear 20s ease-in-out infinite;
+        }
+
+        .floating-year.top {
+            top: -20px;
+            right: -20px;
+            transform: rotate(15deg);
+        }
+
+        .floating-year.bottom {
+            bottom: -20px;
+            left: -20px;
+            transform: rotate(-15deg);
+        }
+
+        @keyframes floatYear {
+            0%, 100% {
+                transform: translateY(0) rotate(15deg);
+            }
+            50% {
+                transform: translateY(-10px) rotate(15deg);
+            }
+        }
+
+        /* Orange gradient overlay */
+        .orange-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(255, 107, 53, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Flyer Popup Styles */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 10px;
+        }
+
+        .popup-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .popup-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            height: 100%;
+            max-height: 100%;
+            background: #000;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .popup-overlay.active .popup-container {
+            transform: scale(1);
+        }
+
+        .popup-header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 15px;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .popup-title {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .close-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .popup-content {
+            position: relative;
+            width: 100%;
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: auto;
+            padding: 50px 15px 80px;
+        }
+
+        .flyer-image-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .flyer-image {
+            width: 100%;
+            height: auto;
+            max-height: none;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .popup-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 15px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            z-index: 10;
+            color: white;
+        }
+
+        .event-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            justify-content: center;
+        }
+
+        .info-item i {
+            color: #ff6b35;
+            font-size: 0.9rem;
+        }
+
+        .open-popup-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #ff6b35, #ff8e53);
+            color: #1a0f0a;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.5);
+            transition: all 0.3s ease;
+            z-index: 100;
+            display: none;
+        }
+
+        .open-popup-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.7);
+        }
+
+        .open-popup-btn.show {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Media queries for better mobile responsiveness */
+        @media (max-width: 576px) {
+            .countdown-item {
+                min-width: 70px;
+                padding: 15px 10px;
+                margin: 2px;
+            }
+            
+            .countdown-number {
+                font-size: 1.8rem;
+            }
+            
+            .cta-button {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+            
+            .popup-content {
+                padding: 45px 10px 70px;
+            }
+            
+            .info-item {
+                font-size: 0.75rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .event-info {
+                gap: 8px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .event-badge {
+                font-size: 0.8rem;
+                padding: 8px 20px;
+            }
+            
+            .countdown-item {
+                min-width: 60px;
+                padding: 12px 8px;
+            }
+            
+            .countdown-number {
+                font-size: 1.5rem;
+            }
+            
+            .countdown-label {
+                font-size: 0.65rem;
+            }
+            
+            .cta-button {
+                padding: 10px 25px;
+                font-size: 0.9rem;
+            }
+            
+            .popup-title {
+                font-size: 1rem;
+            }
+            
+            .close-btn {
+                width: 30px;
+                height: 30px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Landscape mode adjustments */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .countdown-wrapper {
+                padding: 10px 0;
+            }
+            
+            .event-title {
+                font-size: clamp(1.2rem, 4vw, 2rem);
+            }
+            
+            .event-subtitle {
+                font-size: clamp(0.8rem, 2vw, 1rem);
+                margin-bottom: 15px;
+            }
+            
+            .event-date {
+                font-size: clamp(0.8rem, 2vw, 1rem);
+                margin-bottom: 15px;
+            }
+            
+            .countdown-item {
+                min-width: 60px;
+                padding: 10px 8px;
+            }
+            
+            .countdown-number {
+                font-size: 1.5rem;
+            }
+            
+            .countdown-label {
+                font-size: 0.65rem;
+                margin-top: 5px;
+            }
+            
+            .cta-button {
+                margin-top: 15px;
+                padding: 8px 25px;
+                font-size: 0.9rem;
+            }
+            
+            .popup-content {
+                padding: 40px 10px 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="countdown-wrapper">
+        <div class="corner-decoration top-left"></div>
+        <div class="corner-decoration top-right"></div>
+        <div class="corner-decoration bottom-left"></div>
+        <div class="corner-decoration bottom-right"></div>
+        
+        <div class="floating-year top">2025</div>
+        <div class="floating-year bottom">2025</div>
+        
+        <div class="floating-particles" id="particles"></div>
+        <div class="orange-overlay"></div>
+        
+        <div class="countdown-container">
+            <div class="event-badge">
+                <i class="fas fa-star"></i> EVENTO EXCLUSIVO <i class="fas fa-star"></i>
+            </div>
+            
+            <h1 class="event-title">Congresso de Adolescentes</h1>
+            <p class="event-subtitle">Assembléia de Deus Vale do Ipê - ADEVIP</p>
+            
+            <div class="event-date">
+                <i class="fas fa-calendar-alt"></i> 27 de Setembro de <span class="year-highlight">2025</span> às 19:00
+            </div>
+            
+            <div class="countdown" id="countdown">
+                <div class="countdown-item">
+                    <span class="countdown-number" id="days">00</span>
+                    <span class="countdown-label">Dias</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="hours">00</span>
+                    <span class="countdown-label">Horas</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="minutes">00</span>
+                    <span class="countdown-label">Minutos</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="seconds">00</span>
+                    <span class="countdown-label">Segundos</span>
+                </div>
+            </div>
+            
+            <div class="event-started" id="eventStarted">
+                <i class="fas fa-rocket"></i> O EVENTO JÁ COMEÇOU! <i class="fas fa-rocket"></i>
+            </div>
+            
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSckkf6OvEtxan3d0CWvSivp5MWxO5-i4A4v2VGhtgf0YpDX8w/viewform?usp=header" target="_blank" class="cta-button" id="ctaButton">
+                <i class="fas fa-check-circle"></i> Confirme sua presença
+            </a>
+        </div>
+    </div>
+
+    <!-- Flyer Popup -->
+    <div class="popup-overlay" id="flyerPopup">
+        <div class="popup-container">
+            <div class="popup-header">
+                <h2 class="popup-title">Congresso Adolescente</h2>
+                <button class="close-btn" id="closePopup">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="popup-content">
+                <div class="flyer-image-container">
+                    <img src="https://z-cdn-media.chatglm.cn/files/5b20f561-efb6-4c3f-83e6-fa73fbf151fe_Flyer_Congresso.png?auth_key=1788295533-c9c09c7d09224d45a0688f8083297338-0-d22ddab4d2ecc286374f3a40088909a3" alt="Flyer Congresso Adolescente" class="flyer-image">
+                </div>
+            </div>
+            <div class="popup-footer">
+                <div class="event-info">
+                    <div class="info-item">
+                        <i class="fas fa-calendar"></i>
+                        <span>27 e 28 de Setembro 2025</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <span>27/09 - 19h | 28/09 - 18h</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Estrada Manoel de Sá, 256, Vale do Ipê</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Button to reopen popup -->
+    <button class="open-popup-btn" id="openPopupBtn">
+        <i class="fas fa-image"></i>
+    </button>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 40; // Reduced for better performance on mobile
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 4 + 1; // Smaller particles for mobile
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (Math.random() * 20 + 20) + 's';
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        createParticles();
+
+        // Countdown Timer
+        function updateCountdown() {
+            // Set the event date (September 27, 2025 at 19:00)
+            const eventDate = new Date('September 27, 2025 19:00:00').getTime();
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+
+            if (distance < 0) {
+                // Event has started
+                document.getElementById('countdown').style.display = 'none';
+                document.getElementById('eventStarted').style.display = 'block';
+                document.getElementById('ctaButton').innerHTML = '<i class="fas fa-play-circle"></i> Acompanhe ao Vivo!';
+                return;
+            }
+
+            // Calculate time units
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Update display with leading zeros
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+
+            // Add animation effect when numbers change (reduced for mobile)
+            const numbers = document.querySelectorAll('.countdown-number');
+            numbers.forEach(num => {
+                num.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    num.style.transform = 'scale(1)';
+                }, 150);
+            });
+        }
+
+        // Update countdown every second
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Add click event to CTA button
+        document.getElementById('ctaButton').addEventListener('click', function(e) {
+            // O link já está configurado no href, então não precisamos de código adicional aqui
+            // O target="_blank" garante que o formulário abra em uma nova aba
+        });
+
+        // Add some interactivity - particles follow mouse slightly (disabled on mobile for performance)
+        if (window.innerWidth > 768) {
+            document.addEventListener('mousemove', (e) => {
+                const particles = document.querySelectorAll('.particle');
+                const x = e.clientX / window.innerWidth;
+                const y = e.clientY / window.innerHeight;
+                
+                particles.forEach((particle, index) => {
+                    if (index % 3 === 0) { // Only affect every 3rd particle for performance
+                        const speed = 1 + (index * 0.1);
+                        const xPos = (x - 0.5) * speed * 20;
+                        const yPos = (y - 0.5) * speed * 20;
+                        particle.style.transform = `translate(${xPos}px, ${yPos}px)`;
+                    }
+                });
+            });
+        }
+
+        // Popup functionality
+        const popup = document.getElementById('flyerPopup');
+        const closeBtn = document.getElementById('closePopup');
+        const openPopupBtn = document.getElementById('openPopupBtn');
+
+        // Show popup when page loads
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                popup.classList.add('active');
+            }, 1000); // Show after 1 second
+        });
+
+        // Close popup
+        closeBtn.addEventListener('click', () => {
+            popup.classList.remove('active');
+            openPopupBtn.classList.add('show');
+        });
+
+        // Open popup when button is clicked
+        openPopupBtn.addEventListener('click', () => {
+            popup.classList.add('active');
+        });
+
+        // Close popup when clicking outside
+        popup.addEventListener('click', (e) => {
+            if (e.target === popup) {
+                popup.classList.remove('active');
+                openPopupBtn.classList.add('show');
+            }
+        });
+
+        // Close popup with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && popup.classList.contains('active')) {
+                popup.classList.remove('active');
+                openPopupBtn.classList.add('show');
+            }
+        });
+
+        // Handle window resize for popup
+        window.addEventListener('resize', () => {
+            if (popup.classList.contains('active')) {
+                // Recalculate popup size on resize
+                const flyerImage = document.querySelector('.flyer-image');
+                if (window.innerWidth < 768) {
+                    flyerImage.style.maxHeight = 'none';
+                } else {
+                    flyerImage.style.maxHeight = window.innerHeight * 0.85 + 'px';
+                }
+            }
+        });
+
+        // Prevent zoom on double tap (iOS)
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function (event) {
+            const now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+    </script>
+</body>
+</html>
